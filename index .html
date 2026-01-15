@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>القرآن الكريم - خالد الجليل</title>
+<style>
+body {
+    font-family: Arial;
+    direction: rtl;
+    text-align: center;
+    background: #f5f5f5;
+}
+select, button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h3>القرآن الكريم – الشيخ خالد الجليل</h3>
+
+<select id="surahSelect" onchange="playSurah()">
+</select>
+
+<br>
+<button onclick="prevSurah()">السابق</button>
+<button onclick="stopQuran()">إيقاف</button>
+<button onclick="nextSurah()">التالي</button>
+
+<audio id="audio"></audio>
+
+<script>
+const surahs = [
+"الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة",
+"يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+"الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت",
+"الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+"فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+"الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر",
+"الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم",
+"الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ",
+"النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى",
+"الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر",
+"البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش",
+"الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"
+];
+
+const select = document.getElementById("surahSelect");
+const audio = document.getElementById("audio");
+
+surahs.forEach((name, i) => {
+    let num = String(i + 1).padStart(3, '0');
+    let opt = document.createElement("option");
+    opt.value = num;
+    opt.textContent = num + " - " + name;
+    select.appendChild(opt);
+});
+
+function playSurah() {
+    audio.src = "https://server10.mp3quran.net/jleel/" + select.value + ".mp3";
+    audio.play();
+}
+
+function stopQuran() {
+    audio.pause();
+    audio.currentTime = 0;
+}
+
+function nextSurah() {
+    if (select.selectedIndex < 113) {
+        select.selectedIndex++;
+        playSurah();
+    }
+}
+
+function prevSurah() {
+    if (select.selectedIndex > 0) {
+        select.selectedIndex--;
+        playSurah();
+    }
+}
+</script>
+
+</body>
+</html>
